@@ -2052,7 +2052,7 @@
     // INTEGRASI DISCORD OAUTH2 (Client-Side Implicit Flow + Firebase Sync)
     // =========================================================================
     // GANTI 'MASUKKAN_DISCORD_CLIENT_ID_DI_SINI' dengan Client ID dari Discord Developer Portal
-    const DISCORD_CLIENT_ID = '1584072106457440339';
+    const DISCORD_CLIENT_ID = 'MASUKKAN_DISCORD_CLIENT_ID_DI_SINI';
 
     function getDiscordRedirectUri() {
       return window.location.origin + window.location.pathname;
@@ -2064,7 +2064,7 @@
         openLoginModal();
         return;
       }
-      if (!DISCORD_CLIENT_ID || DISCORD_CLIENT_ID === 'MASUKKAN_DISCORD_CLIENT_ID_DI_SINI) {
+      if (!DISCORD_CLIENT_ID || DISCORD_CLIENT_ID === 'MASUKKAN_DISCORD_CLIENT_ID_DI_SINI') {
         showToast('Client ID Discord belum diisi di kode HTML. Ikuti langkah persiapan untuk mengisinya.', 'error');
         return;
       }
