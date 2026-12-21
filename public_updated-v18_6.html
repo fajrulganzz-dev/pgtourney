@@ -506,7 +506,7 @@
       db.ref('games').once('value', snap => {
         if (!snap.exists()) {
           const initialGames = {
-            mlbb: { id: 'mlbb', name: 'Mobile Legends', logo: '' },
+            mlbb: { id: 'mlbb', name: 'Mobile Legend', logo: '' },
             ff: { id: 'ff', name: 'Free Fire', logo: '' },
             pubgm: { id: 'pubgm', name: 'PUBG Mobile', logo: '' },
             val: { id: 'val', name: 'Valorant', logo: '' }
@@ -1319,7 +1319,7 @@
       const t = cacheTournaments.find(item => item.id === tournamentId);
       if (!t) return;
       if (isMlbbGame(t.gameId, t.gameName) && !getGameAccounts().mlbb) {
-        showToast('Tautkan akun Mobile Legends dulu sebelum mendaftar.', 'error');
+        showToast('Tautkan akun Mobile Legend dulu sebelum mendaftar.', 'error');
         switchTab('akun');
         akunActiveSubPage = { key: 'akun_game', title: 'Akun Game' };
         renderCurrentTab();
@@ -1422,7 +1422,7 @@
               <div>
                 <label class="block text-xs font-bold text-white mb-1">Nama Game</label>
                 <select id="scrimGameId" required class="w-full px-3 py-2 rounded-xl bg-brand-bg border border-brand-border text-xs text-white focus:outline-none focus:border-brand-gold">
-                  ${gameOptions || '<option value="mlbb">Mobile Legends</option>'}
+                  ${gameOptions || '<option value="mlbb">Mobile Legend</option>'}
                 </select>
               </div>
               <div>
@@ -1559,7 +1559,7 @@
             <div>
               <label class="block text-xs font-bold text-white mb-1">Game</label>
               <select id="postGameSelect" required class="w-full px-3 py-2.5 rounded-xl bg-brand-bg border border-brand-border text-xs text-white focus:outline-none focus:border-brand-gold">
-                ${gameOptions || '<option value="mlbb">Mobile Legends</option>'}
+                ${gameOptions || '<option value="mlbb">Mobile Legend</option>'}
               </select>
             </div>
 
@@ -3800,7 +3800,7 @@
       const id = mlDraft.id.trim();
       const server = mlDraft.server.trim();
       if (!id || !server) {
-        showToast('Isi ID dan Server Mobile Legends.', 'error');
+        showToast('Isi ID dan Server Mobile Legend.', 'error');
         return;
       }
       const draft = mlDraft;
@@ -3842,7 +3842,7 @@
         await withTimeout(db.ref(`users/${currentUser.waKey}/gameAccounts/mlbb`).set(account), 10000, 'Simpan akun game');
         saveSession({ ...currentUser, gameAccounts: { ...getGameAccounts(), mlbb: account } });
         mlDraft = { id: '', server: '', result: null, error: '', loading: false, editing: false };
-        showToast('Akun Mobile Legends berhasil ditautkan!', 'success');
+        showToast('Akun Mobile Legend berhasil ditautkan!', 'success');
         refreshAkunGame();
       } catch (err) {
         showToast(err.message || 'Gagal menyimpan akun game.', 'error');
@@ -3877,8 +3877,8 @@
       return `<div class="rounded-2xl bg-brand-card border border-brand-border p-4 space-y-3">${head}
         <form onsubmit="cekNicknameMl(event)" class="space-y-3">
           <div class="grid grid-cols-2 gap-3">
-            <input type="text" inputmode="numeric" maxlength="15" required aria-label="ID Mobile Legends" placeholder="ID" value="${escapeHtml(mlDraft.id)}" oninput="onMlInput('id', this)" class="${inputCls}" />
-            <input type="text" inputmode="numeric" maxlength="8" required aria-label="Server Mobile Legends" placeholder="Server" value="${escapeHtml(mlDraft.server)}" oninput="onMlInput('server', this)" class="${inputCls}" />
+            <input type="text" inputmode="numeric" maxlength="15" required aria-label="ID Mobile Legend" placeholder="ID" value="${escapeHtml(mlDraft.id)}" oninput="onMlInput('id', this)" class="${inputCls}" />
+            <input type="text" inputmode="numeric" maxlength="8" required aria-label="Server Mobile Legend" placeholder="Server" value="${escapeHtml(mlDraft.server)}" oninput="onMlInput('server', this)" class="${inputCls}" />
           </div>
           <button type="submit" ${mlDraft.loading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-brand-gold text-black font-extrabold text-xs tracking-widest hover:bg-brand-goldHover transition">${mlDraft.loading ? 'MENGECEK...' : 'CEK NICKNAME'}</button>
         </form>
@@ -3900,7 +3900,7 @@
         mlDraftOwner = owner;
         mlDraft = { id: '', server: '', result: null, error: '', loading: false, editing: false };
       }
-      const games = cacheGames.length ? cacheGames : [{ id: 'mlbb', name: 'Mobile Legends' }];
+      const games = cacheGames.length ? cacheGames : [{ id: 'mlbb', name: 'Mobile Legend' }];
       const sorted = [...games].sort((a, b) => isMlbbGame(b.id, b.name) - isMlbbGame(a.id, a.name));
       return `
         <section class="space-y-4">
