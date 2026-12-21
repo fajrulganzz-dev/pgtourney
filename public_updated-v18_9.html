@@ -3451,7 +3451,7 @@
             <div class="text-xs font-bold text-cyan-400">Cari Scrim</div>
             <p class="text-xs text-brand-muted leading-relaxed">Belum pernah scrim. Tantang tim lain untuk latih tanding, Elo tidak berubah.</p>
             ${isCaptain
-              ? `<button type="button" onclick="switchTab('turnamen'); setTurnamenSubTab('scrim');" class="px-4 py-2 rounded-xl bg-brand-gold text-black font-extrabold text-xs hover:bg-brand-goldHover transition">
+              ? `<button type="button" onclick="cariMode='scrim'; scrimTab='papan'; switchTab('caritim');" class="px-4 py-2 rounded-xl bg-brand-gold text-black font-extrabold text-xs hover:bg-brand-goldHover transition">
                    Cari lawan scrim
                  </button>`
               : `<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-card2 border border-brand-border text-[11px] font-semibold text-brand-muted">
