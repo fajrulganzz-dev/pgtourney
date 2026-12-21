@@ -1560,7 +1560,7 @@
     function viewCariTim() {
       const tab = (on, label, click) => `<button type="button" onclick="${click}" class="py-2.5 rounded-xl text-xs font-extrabold ${on ? 'bg-brand-gold text-black' : 'text-brand-muted'}">${label}</button>`;
       const bar = (a, b) => `<div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-brand-card border border-brand-border">${a}${b}</div>`;
-      const top = bar(tab(cariMode === 'tim', 'Cari Tim', "setCari('tim')"), tab(cariMode === 'scrim', 'Cari Scrim · BARU', "setCari('scrim')"));
+      const top = bar(tab(cariMode === 'tim', 'Cari Tim', "setCari('tim')"), tab(cariMode === 'scrim', 'Cari Scrim', "setCari('scrim')"));
       if (cariMode === 'tim') return `<div class="space-y-4">${top}${viewCariPemain()}</div>`;
       listenScrim();
       const all = scrimOffers || [];
