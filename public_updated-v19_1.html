@@ -1310,7 +1310,7 @@
       const s = Math.floor((c - Date.now()) / 1000);
       if (s <= 0) return 'Pendaftaran ditutup';
             const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24;
-      const sisa = d > 0 ? `${d} hari ${h} jam` : h > 0 ? `${h} jam` : `${Math.floor(s / 60)} menit ${s % 60} detik`;
+            const sisa = s >= 3600 ? `${d} hari ${h} jam` : `${Math.floor(s / 60)} menit ${s % 60} detik`;
       return `Pendaftaran ditutup dalam <span class="text-brand-gold font-bold">${sisa}</span>`;
     }
     setInterval(() => document.querySelectorAll('[data-cd]').forEach(el => { el.innerHTML = countdownText(Number(el.dataset.cd)); }), 1000);
