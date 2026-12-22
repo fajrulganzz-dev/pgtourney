@@ -1309,7 +1309,9 @@
     function countdownText(c) {
       const s = Math.floor((c - Date.now()) / 1000);
       if (s <= 0) return 'Pendaftaran ditutup';
-      return `Pendaftaran ditutup dalam <span class="text-brand-gold font-bold">${Math.floor(s / 86400)} hari ${Math.floor(s / 3600) % 24} jam ${Math.floor(s / 60) % 60} mnt ${s % 60} dtk</span>`;
+            const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24;
+      const sisa = d > 0 ? `${d} hari ${h} jam` : h > 0 ? `${h} jam` : `${Math.floor(s / 60)} menit ${s % 60} detik`;
+      return `Pendaftaran ditutup dalam <span class="text-brand-gold font-bold">${sisa}</span>`;
     }
     setInterval(() => document.querySelectorAll('[data-cd]').forEach(el => { el.innerHTML = countdownText(Number(el.dataset.cd)); }), 1000);
 
@@ -1332,7 +1334,7 @@
       const input = 'min-w-0 w-full px-2 py-2 rounded-xl bg-brand-bg border border-brand-border text-xs text-white';
       const btn = 'px-3 py-2 rounded-xl border border-brand-border text-xs font-bold text-white';
       const go = (key, label) => `<button type="button" class="${btn}" onclick="closeModal();switchTab('akun');openAkunSubPage('${key}','${label}')">Buka ${label}</button>`;
-      const steps = [[!!currentUser.discord, 'Hubungkan Discord', currentUser.discord ? escapeHtml(currentUser.discord) : go('pengaturan', 'Pengaturan')]];
+            const steps = [[!!currentUser.discord?.username, 'Hubungkan Discord', currentUser.discord?.username ? '@' + escapeHtml(currentUser.discord.username) : `<button type="button" class="${btn}" onclick="startDiscordOAuth()">Hubungkan Discord</button>`]]; 'Hubungkan Discord', currentUser.discord ? escapeHtml(currentUser.discord) : go('pengaturan', 'Pengaturan')]];
       if (ml) steps.push([!!acc, 'Akun Mobile Legends terverifikasi', acc ? escapeHtml(acc.name) : go('akun_game', 'Akun Game')]);
       steps.push([!!reg.teamId, 'Tim (kamu kapten)', teams.length ? `<select class="${input}" onchange="reg.teamId=this.value">${teams.map(x => `<option value="${escapeHtml(x.id)}" ${x.id === reg.teamId ? 'selected' : ''}>${escapeHtml(x.name)}</option>`).join('')}</select>` : go('tim_saya', 'Tim Saya')]);
       if (ml) steps.push([reg.players.slice(0, 4).every(p => p.name), `ID pemain (${1 + reg.players.slice(0, 4).filter(p => p.name).length}/5 inti)`,
