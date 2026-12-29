@@ -4144,13 +4144,14 @@
             <label class="block text-xs font-bold text-white">Bio<textarea id="setBio" maxlength="160" rows="3" placeholder="Ceritakan role favorit atau hero andalanmu" class="${input} mt-1">${escapeHtml(u.bio || '')}</textarea></label>
             <button class="${gold}">Simpan profil</button>
           </form>`)}
-        ${setCard('keamanan', 'Keamanan Akun', 'Lindungi akunmu dengan password yang kuat.', hasPass ? `
+        ${setCard('keamanan', 'Keamanan Akun', 'Buat atau ganti password. Kode verifikasi dikirim lewat DM Discord.', `
           <form onsubmit="changePassword(event)" class="space-y-3">
-            <input id="setOldPass" type="password" required placeholder="Password lama" autocomplete="current-password" class="${input}">
             <input id="setNewPass" type="password" required minlength="8" placeholder="Password baru (min. 8 karakter)" autocomplete="new-password" class="${input}">
-            <input id="setNewPass2" type="password" required minlength="8" placeholder="Konfirmasi password baru" autocomplete="new-password" class="${input}">
-            <button class="${gold}">Ganti password</button>
-          </form>` : `<p class="text-xs text-brand-muted">Akunmu masuk lewat Google, jadi tidak memakai password di sini.</p>`)}
+            <input id="setNewPass2" type="password" required minlength="8" placeholder="Konfirmasi password" autocomplete="new-password" class="${input}">
+            <button type="button" onclick="sendPassCode(this)" class="${ghost} w-full">Kirim kode ke Discord</button>
+            <input id="setCode" inputmode="numeric" required maxlength="6" placeholder="Kode 6 angka" autocomplete="one-time-code" class="${input}">
+            <button class="${gold}">Simpan password</button>
+          </form>`)}
         ${setCard('sosial', 'Koneksi Sosial', 'Hubungkan akun lain untuk koordinasi tim.', `
           ${row(dc ? 'Discord @' + escapeHtml(u.discord.username) : 'Discord', dc, '✓ Terhubung', 'Belum terhubung')}
           <button type="button" onclick="${dc ? 'unlinkDiscordAccount()' : 'startDiscordOAuth()'}" class="${ghost} w-full">${dc ? 'Putuskan' : 'Hubungkan Discord'}</button>
@@ -4198,18 +4199,43 @@
       updateMyUser({ notifPrefs: { ...(currentUser.notifPrefs || {}), [key]: on } }, 'Preferensi disimpan.');
     }
 
+    // GANTI dengan URL Cloudflare Worker kamu
+    const OTP_URL = 'https://pg-kode.fajrulganzz.workers.dev';
+
+    async function callOtp(body) {
+      if (!OTP_URL.startsWith('https://')) throw new Error('URL server kode belum diisi.');
+      const res = await fetch(OTP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, idToken: await auth.currentUser.getIdToken() }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Gagal.');
+      return data;
+    }
+
+    async function sendPassCode(btn) {
+      if (!currentUser.discord) return showToast('Hubungkan Discord dulu.', 'error');
+      btn.disabled = true;
+      try {
+        await callOtp({ action: 'send' });
+        showToast('Kode dikirim ke DM Discord.', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     async function changePassword(e) {
       e.preventDefault();
-      const val = id => document.getElementById(id).value;
-      if (val('setNewPass') !== val('setNewPass2')) return showToast('Konfirmasi password tidak sama.', 'error');
+      const val = id => document.getElementById(id).value.trim();
+      const password = document.getElementById('setNewPass').value;
+      if (password !== document.getElementById('setNewPass2').value) return showToast('Konfirmasi password tidak sama.', 'error');
       try {
-        const user = auth.currentUser;
-        await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email, val('setOldPass')));
-        await user.updatePassword(val('setNewPass'));
+        const { email } = await callOtp({ action: 'verify', password, code: val('setCode') });
+        await auth.signInWithEmailAndPassword(email, password);
         e.target.reset();
-        showToast('Password berhasil diganti.', 'success');
+        showToast('Password berhasil disimpan.', 'success');
+        renderCurrentTab();
       } catch (err) {
-        showToast('Gagal. Cek password lama dan koneksimu.', 'error');
+        showToast(err.message, 'error');
       }
     }
 
